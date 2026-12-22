@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+:root {
+  --background: #090d16;
+  --foreground: #f1f5f9;
+  --surface: #111622;
+  --surface-elevated: #171e2e;
+  --border-subtle: rgba(148, 163, 184, 0.14);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Silky enterprise page & card transitions */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pageEnterForward {
+  from {
+    opacity: 0;
+    transform: translateX(18px) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes pageEnterBackward {
+  from {
+    opacity: 0;
+    transform: translateX(-18px) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-enter {
+  animation: fadeSlideUp 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-page-forward {
+  animation: pageEnterForward 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-page-backward {
+  animation: pageEnterBackward 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-toast {
+  animation: toastSlideIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Staggered card cascade on page entry */
+.stagger-grid > * {
+  animation: fadeSlideUp 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stagger-grid > *:nth-child(1) { animation-delay: 20ms; }
+.stagger-grid > *:nth-child(2) { animation-delay: 65ms; }
+.stagger-grid > *:nth-child(3) { animation-delay: 110ms; }
+.stagger-grid > *:nth-child(4) { animation-delay: 155ms; }
+.stagger-grid > *:nth-child(5) { animation-delay: 200ms; }
+.stagger-grid > *:nth-child(6) { animation-delay: 245ms; }
+.stagger-grid > *:nth-child(7) { animation-delay: 290ms; }
+.stagger-grid > *:nth-child(8) { animation-delay: 335ms; }
+.stagger-grid > *:nth-child(9) { animation-delay: 380ms; }
+.stagger-grid > *:nth-child(10) { animation-delay: 425ms; }
+.stagger-grid > *:nth-child(11) { animation-delay: 470ms; }
+.stagger-grid > *:nth-child(12) { animation-delay: 515ms; }
+
+/* Native <dialog> modal scroll containment & smooth entrance */
+dialog:modal {
+  overscroll-behavior: contain;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    overlay 240ms allow-discrete,
+    display 240ms allow-discrete;
+}
+
+@starting-style {
+  dialog:modal {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+dialog::backdrop {
+  background: rgba(5, 8, 15, 0.72);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter,
+  .animate-page-forward,
+  .animate-page-backward,
+  .animate-toast,
+  .stagger-grid > *,
+  dialog:modal {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Accessible responsive table wrapper with container queries */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(520px, 75vh);
+  container-type: inline-size;
+}
+
+.ops-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.ops-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: #111622;
+}
+
+@container (width < 640px) {
+  .ops-table,
+  .ops-table thead,
+  .ops-table tbody,
+  .ops-table tr,
+  .ops-table th,
+  .ops-table td {
+    display: block;
+  }
+
+  .ops-table thead {
+    display: none;
+  }
+
+  .ops-table tr {
+    margin-block-end: 0.75rem;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 0.75rem;
+    padding: 0.75rem;
+    background: #111622;
+  }
+
+  .ops-table td::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: #94a3b8;
+  }
+}
